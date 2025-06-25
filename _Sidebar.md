@@ -9,8 +9,8 @@
 
 
 ## Terraform ##
-*[How Terraform Works with the Jamf Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Works-with-the-Jamf-Go-SDK)
-*[How Terraform Provider Schema Connects to Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Provider-Schema-Connects-to-Go-SDK)
+* [How Terraform Works with the Jamf Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Works-with-the-Jamf-Go-SDK)
+* [How Terraform Provider Schema Connects to Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Provider-Schema-Connects-to-Go-SDK)
 ## Scripts ##
 
 ## Autopkg ##
