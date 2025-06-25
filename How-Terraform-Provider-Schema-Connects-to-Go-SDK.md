@@ -138,16 +138,5 @@ Jamf returns success
      ↓
 Provider updates .tfstate
 ```
-
----
-
-## ✅ TL;DR
-
-- ✅ You define a **schema** in the provider.
-- ✅ `.tf` inputs are validated against this schema.
-- ✅ Matching inputs are passed into your Go SDK.
-- ✅ The Go SDK does the actual HTTP API call.
-- ✅ The result is stored in `.tfstate`.
-
 > 🧠 Schema is the bridge between `.tf` and Go SDK. It ensures valid input, maps data, and manages lifecycle behavior.
 
