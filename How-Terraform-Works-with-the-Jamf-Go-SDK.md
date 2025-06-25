@@ -215,7 +215,7 @@ Jamf API → responds
 Terraform CLI → updates .tfstate
 ```
 
-## 🔷 19. Visual Reference: Terraform-Jamf Flow
+## 🔷 19.Terraform-Jamf Flow
 
 ```
 main.tf (HCL)
