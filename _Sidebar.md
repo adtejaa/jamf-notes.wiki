@@ -1,7 +1,7 @@
 ## JAMF ##
 
 * [Signed Config Profiles](https://github.com/adtejaa/jamf-notes/wiki/Signed-Config-profiles)
-
+* [Understanding .NET SDK, Runtime, and FXR on macOS](https://github.com/adtejaa/jamf-notes/wiki/Understanding-.NET-Components-and-Safe-Removal-Practices-on-macOS)
 
 ## Git ##
 
