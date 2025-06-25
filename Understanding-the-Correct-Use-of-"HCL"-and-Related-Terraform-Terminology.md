@@ -106,5 +106,4 @@ Error: Unsupported argument
 Error: Incorrect type for attribute
 ```
 
-![terraform_hcl_schema_flow (1)](https://github.com/user-attachments/assets/79870b37-cf51-437d-8716-6ffea5bef277)
-![terraform_hcl_schema_flow (1)](https://github.com/user-attachments/assets/79870b37-cf51-437d-8716-6ffea5bef277)
+![terraform_hcl_schema_flow](https://github.com/user-attachments/assets/79870b37-cf51-437d-8716-6ffea5bef277)
