@@ -1,5 +1,6 @@
 ## 🔷 1. Core Components and Their Roles
 
+
 | Component | Written In | Role |
 |----------|------------|------|
 | **Terraform CLI** | Go | Core engine (`terraform init`, `plan`, `apply`) |
@@ -36,6 +37,8 @@ Terraform updates .tfstate to record the result
 | Declarative usage? | ❌ No | ✅ Yes |
 | Built for reuse? | ✅ Yes | ✅ Yes |
 | Example function | `CreateComputerGroup()` | `resourceComputerGroupCreate()` (calls SDK) |
+
+For more details see : https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Provider-Schema-Connects-to-Go-SDK
 
 ✅ **SDK is the engine**, **Provider is the Terraform interface.**
 
