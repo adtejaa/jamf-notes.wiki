@@ -9,6 +9,7 @@
 
 
 ## Terraform ##
+*[How Terraform Works with the Jamf Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Works-with-the-Jamf-Go-SDK)
 
 ## Scripts ##
 
