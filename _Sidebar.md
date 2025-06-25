@@ -11,6 +11,7 @@
 ## Terraform ##
 * [How Terraform Works with the Jamf Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Works-with-the-Jamf-Go-SDK)
 * [How Terraform Provider Schema Connects to Go SDK](https://github.com/adtejaa/jamf-notes/wiki/How-Terraform-Provider-Schema-Connects-to-Go-SDK)
+* ["HCL" and Related Terraform Terminology](https://github.com/adtejaa/jamf-notes/wiki/Understanding-the-Correct-Use-of-%22HCL%22-and-Related-Terraform-Terminology)
 ## Scripts ##
 
 ## Autopkg ##
