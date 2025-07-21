@@ -106,6 +106,3 @@
     - Package must upload before policy creation
     - Each processor builds on previous ones
 
----
-
-Would you like a visual diagram or YAML/recipe template as well?
