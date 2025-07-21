@@ -9,31 +9,27 @@
 - Variables like `%pathname%`, `%DOWNLOAD_URL%` are placeholders for values passed between processors.
 - Syntax: `%VAR%` → gets resolved from the `Input` block or set during processing.
 
-## 🧪 3. How to Print Variables
-- Use `autopkg run -v <recipe>` or inspect the receipt plist.
-- No built-in `PrintValues` processor exists.
-
-## 📥 4. `pathname`, `version`, and Sharing Across Recipes
+## 📥 3. `pathname`, `version`, and Sharing Across Recipes
 - `pathname`: Set by `URLDownloader`, stores downloaded file path.
 - `version`: Often set using `AppVersioner` or similar processors.
 - All outputs can be reused in child recipes.
 
-## 🔎 5. Viewing Set Variables
+## 🔎 4. Viewing Set Variables
 - View variables with `-v` flag or check receipt plist under AutoPkg cache.
 
-## 🔗 6. `download_changed` Flag
+## 🔗 4. `download_changed` Flag
 - Controls whether the download is new:
   - `ETag`
   - `Last-Modified`
   - `Content-Length` (if `CHECK_FILESIZE_ONLY` is true)
 
-## 🗃️ 7. Where Headers Are Stored
+## 🗃️ 8. Where Headers Are Stored
 - Metadata stored in:
   - `.info.json` file (`URLDownloaderPython`)
   - Extended attributes (`URLDownloader`)
   - `receipts.plist`
 
-## 🔁 8. Header Handling
+## 🔁 9. Header Handling
 - AutoPkg sets xattrs like:
   - `com.github.autopkg.etag`
   - `com.github.autopkg.last-modified`
@@ -41,15 +37,15 @@
   - `If-None-Match`
   - `If-Modified-Since`
 
-## 📜 9. How the GET Request Works
+## 📜 10. How the GET Request Works
 1. Sends conditional headers.
 2. If 304 Not Modified → skips.
 3. If modified → downloads new version.
 
-## 🧩 10. Source Code Confirmation
+## 🧩 11. Source Code Confirmation
 - URLDownloader uses `xattr.setxattr()` and `store_headers()` to persist headers.
 
-## 🧠 11. Extended Attributes (xattr)
+## 🧠 12. Extended Attributes (xattr)
 | Attribute | Set By | Purpose |
 |----------|--------|---------|
 | `com.github.autopkg.etag` | AutoPkg | Stores ETag |
