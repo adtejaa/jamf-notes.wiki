@@ -15,5 +15,5 @@
 ## Scripts ##
 
 ## Autopkg ##
-
+* [Autopkg Recipe creation](https://github.com/adtejaa/jamf-notes/wiki/Autopkg-Flow)
 ## AWS ##
