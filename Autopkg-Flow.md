@@ -106,3 +106,94 @@
     - Package must upload before policy creation
     - Each processor builds on previous ones
 
+
+
+# Jamf AutoPkg Recipe Processor Breakdown
+
+This document summarizes the sequence and purpose of processors in a Jamf recipe and explains conditional logic using `StopProcessingIf`.
+
+---
+
+## 🧰 Recipe Overview
+
+**Identifier**: `com.github.smithjw-actions.jamf.Talon`  
+**Parent Recipe**: `com.github.smithjw-actions.pkg.Talon`  
+**Minimum Version**: 2.3
+
+---
+
+## 🧩 Input Variables
+
+These values define how the package and policy are handled in Jamf:
+
+```yaml
+NAME: Talon
+SOFTWARE_TITLE: '%NAME%'
+CATEGORY: Apps
+POLICY_CATEGORY: Apps
+POLICY_CUSTOM_TRIGGER: install-%SOFTWARE_TITLE%
+POLICY_NAME: '%NAME%'
+POLICY_RUN_COMMAND: ' '
+POLICY_RUN_RECON: 'false'
+POLICY_SCOPE_ALL_COMPUTERS: 'true'
+POLICY_TEMPLATE: Policy_Template-Self_Service.xml
+REMOVE_OLD_PACKAGES: 'true'
+SELF_SERVICE_AVAILABLE: 'true'
+SELF_SERVICE_DESCRIPTION: ''
+SELF_SERVICE_DISPLAY_NAME: '%NAME%'
+SELF_SERVICE_ICON: '%SOFTWARE_TITLE%.png'
+SELF_SERVICE_INSTALL_BUTTON: Install
+SELF_SERVICE_REINSTALL_BUTTON: Install
+REPLACE_POLICY: 'true'
+PACKAGE_INFO: autopkg
+```
+
+---
+
+## ⚙️ Processor Sequence and Purpose
+
+### 1. `JamfPackageUploader`
+- **Processor**: `com.github.grahampugh.jamf-upload.processors/JamfPackageUploader`
+- **Purpose**: Uploads the generated `.pkg` to Jamf.
+- **Inputs**:
+  - `pkg_category`: `%CATEGORY%`
+  - `pkg_info`: `%PACKAGE_INFO%`
+
+---
+
+### 2. `JamfPolicyUploader`
+- **Processor**: `com.github.grahampugh.jamf-upload.processors/JamfPolicyUploader`
+- **Purpose**: Creates/updates a policy in Jamf using a template.
+- **Inputs**:
+  - `icon`: `%SELF_SERVICE_ICON%`
+  - `policy_name`: `%POLICY_NAME%`
+  - `policy_template`: `%POLICY_TEMPLATE%`
+  - `replace_policy`: `%REPLACE_POLICY%`
+
+---
+
+### 3. `LastRecipeRunResult`
+- **Processor**: `com.github.grahampugh.recipes.postprocessors/LastRecipeRunResult`
+- **Purpose**: Outputs a summary of what this recipe did (for logging/reporting).
+
+---
+
+### 4. `StopProcessingIf`
+- **Processor**: `StopProcessingIf`
+- **Purpose**: Acts as a conditional gate to control cleanup.
+- **Input**:
+  - `predicate`: `%REMOVE_OLD_PACKAGES% == false`
+- **Effect**:  
+  If `REMOVE_OLD_PACKAGES` is false, this stops the recipe here.  
+  Else, continues to the cleanup step.
+
+---
+
+### 5. `JamfPackageCleaner`
+- **Processor**: `com.github.grahampugh.jamf-upload.processors/JamfPackageCleaner`
+- **Purpose**: Deletes old versions of the uploaded package from Jamf.
+- **Inputs**:
+  - `pkg_name_match`: `%SOFTWARE_TITLE%-`
+  - `versions_to_keep`: `2`
+
+---
