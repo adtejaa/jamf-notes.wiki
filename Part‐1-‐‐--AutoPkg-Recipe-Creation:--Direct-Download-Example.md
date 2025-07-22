@@ -185,16 +185,45 @@ autopkg update-trust-info googlechrome.download.recipe
 ---
 
 ## ✅ Step 4: Run the Override Recipe
+
 Now you can safely run it without trust errors:
 
 ```bash
 autopkg run googlechrome.download.recipe
 ```
 
+📌 Alternatively, you can also run:
+
+```bash
+autopkg run -vvvv local.download.googlechrome
+```
+
+Or
+
+```bash
+autopkg run GoogleChrome.download.recipe
+```
+
 📁 The override file is stored at:
+
 ```bash
 ~/Library/AutoPkg/RecipeOverrides/googlechrome.download.recipe
 ```
+
+✅ These run options work because the recipe has been overridden and trusted.
+
+---
+
+## ⚠️ Notes
+
+- Running a non-overridden recipe may throw trust verification errors.
+- Override must be used if you want local edits or testing.
+- All AutoPkg run logs, output, and downloads go into the cache folder:
+
+```bash
+~/Library/AutoPkg/Cache/
+```
+
 
 ---
 
