@@ -167,10 +167,10 @@ autopkg make-override /path/to/googlechrome.download.recipe.yaml
 ```bash
 autopkg make-override com.github.adtejaa-actions.download.GoogleChrome
 ```
-
+```bash
 output:
 Override file saved to /Users/<yourname>/Library/AutoPkg/RecipeOverrides/GoogleChrome.download.recipe
-
+```
 ---
 
 ## ✅ Step 3: Trust the Override
