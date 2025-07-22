@@ -145,8 +145,63 @@ Process:
 
 ---
 
-## Next Steps
+# How to run the download recipe????
 
-- Use the `pathname` and `version` output in your `.pkg` recipe to build the package
-- Chain that into your `.jamf` recipe to upload it and configure Jamf
+This guide outlines the steps to create and work with an AutoPkg download recipe and its override. This applies when you write a recipe from scratch and want to test or run it securely.
+
+---
+
+## ✅ Step 1: Create a New Download Recipe
+After creating the recipe, save it. (e.g., `googlechrome.download.recipe.yaml`). This file can reside anywhere, such as your `Documents` folder. Since 
+
+---
+
+## ✅ Step 2: Create an Override
+Overrides are stored in `~/Library/AutoPkg/RecipeOverrides` and are required for trust and verification.
+
+```bash
+autopkg make-override /path/to/googlechrome.download.recipe.yaml
+```
+
+📌 **Note:** You can also create an override using the identifier:
+```bash
+autopkg make-override com.github.adtejaa-actions.download.GoogleChrome
+```
+
+---
+
+## ✅ Step 3: Trust the Override
+When the override is created, it has no trust info by default. You need to update trust:
+
+```bash
+autopkg update-trust-info googlechrome.download.recipe
+```
+
+✅ This will embed trust metadata into the override file.
+
+---
+
+## ✅ Step 4: Run the Override Recipe
+Now you can safely run it without trust errors:
+
+```bash
+autopkg run googlechrome.download.recipe
+```
+
+📁 The override file is stored at:
+```bash
+~/Library/AutoPkg/RecipeOverrides/googlechrome.download.recipe
+```
+
+---
+
+## ⚠️ Notes
+- Running a non-overridden recipe may throw trust verification errors.
+- Override must be used if you want local edits or testing.
+- All AutoPkg run logs, output, and downloads go into the cache folder:
+
+```bash
+~/Library/AutoPkg/Cache/
+```
+
 
