@@ -16,5 +16,5 @@
 
 ## Autopkg ##
 * [Introduction - Autopkg Recipe](https://github.com/adtejaa/jamf-notes/wiki/Autopkg-Flow)
-* [Part1 - Autopkg Recipe Creation: Direct Download Example](https://github.com/adtejaa/jamf-notes/wiki/AutoPkg-Recipe-Creation:--Direct-Download-Example)
+* [Part-1 --> AutoPkg Recipe Creation:  Direct Download Example](https://github.com/adtejaa/jamf-notes/wiki/AutoPkg-Recipe-Creation:--Direct-Download-Example)
 ## AWS ##
